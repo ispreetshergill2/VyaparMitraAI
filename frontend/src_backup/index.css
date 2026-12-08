@@ -1,0 +1,140 @@
+@import "tailwindcss";
+
+/* Aurora Mint Design Tokens */
+:root {
+  --bg-pure: #FFFFFF;
+  --bg-soft: #F7FBF9;
+  --bg-mint: #F0FAF7;
+
+  --teal-primary: #0D9488;
+  --teal-deep: #0F766E;
+  --mint-accent: #99F6E4;
+  --aqua-pale: #CCFBF1;
+
+  --text-heading: #123C35;
+  --text-body: #475569;
+  --text-muted: #64748B;
+
+  --border-soft: #DCEFE9;
+  --glass-bg: rgba(255, 255, 255, 0.52);
+  --glass-bg-elevated: rgba(255, 255, 255, 0.62);
+}
+
+body {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--text-body);
+  background: linear-gradient(165deg, var(--bg-pure) 0%, var(--bg-soft) 52%, var(--bg-mint) 100%);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+  color: var(--text-heading);
+}
+
+/* Frosted glass surface preserving aurora visibility underneath */
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  border: 1px solid rgba(220, 239, 233, 0.85);
+  box-shadow:
+    0 12px 32px -12px rgba(13, 148, 136, 0.12),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.75);
+}
+
+.glass-panel-strong {
+  background: var(--glass-bg-elevated);
+  backdrop-filter: blur(22px) saturate(155%);
+  -webkit-backdrop-filter: blur(22px) saturate(155%);
+  border: 1px solid rgba(220, 239, 233, 0.95);
+  box-shadow:
+    0 16px 40px -14px rgba(15, 118, 110, 0.15),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.85);
+}
+
+.glass-hover {
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 240ms cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 240ms ease;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .glass-hover:hover {
+    transform: translateY(-3px);
+    border-color: rgba(13, 148, 136, 0.42);
+    box-shadow:
+      0 20px 44px -14px rgba(13, 148, 136, 0.2),
+      0 0 0 1px rgba(153, 246, 228, 0.5),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.9);
+  }
+}
+
+/* Continuous flowing 3D-layered aurora ribbons */
+@keyframes auroraDriftA {
+  0% {
+    transform: translate3d(-4%, -2%, 0) rotate(-3deg) scale(1);
+  }
+  50% {
+    transform: translate3d(4%, 3%, 0) rotate(2.5deg) scale(1.06);
+  }
+  100% {
+    transform: translate3d(-4%, -2%, 0) rotate(-3deg) scale(1);
+  }
+}
+
+@keyframes auroraDriftB {
+  0% {
+    transform: translate3d(3%, 2%, 0) rotate(2deg) scale(1.03);
+  }
+  50% {
+    transform: translate3d(-5%, -3%, 0) rotate(-3.5deg) scale(0.98);
+  }
+  100% {
+    transform: translate3d(3%, 2%, 0) rotate(2deg) scale(1.03);
+  }
+}
+
+.aurora-ribbon-a {
+  animation: auroraDriftA 18s ease-in-out infinite;
+  will-change: transform;
+}
+
+.aurora-ribbon-b {
+  animation: auroraDriftB 23s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Scroll-triggered reveal state */
+.reveal-item {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 600ms cubic-bezier(0.22, 1, 0.36, 1),
+              transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-item.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Respect reduced motion preferences strictly */
+@media (prefers-reduced-motion: reduce) {
+  .aurora-ribbon-a,
+  .aurora-ribbon-b {
+    animation: none !important;
+    transform: none !important;
+  }
+
+  .reveal-item {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .glass-hover,
+  * {
+    scroll-behavior: auto !important;
+  }
+}
